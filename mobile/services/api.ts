@@ -1,7 +1,10 @@
 import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const API_URL = "http://192.168.1.16:3000/api";
+const API_URL = (
+  process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "") ||
+  "http://localhost:3000/api"
+);
 
 const TOKEN_KEY = "auth_token";
 const USER_ID_KEY = "auth_user_id";
